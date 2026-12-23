@@ -539,6 +539,11 @@ body.home main{padding-bottom:58px}.bh{grid-template-columns:minmax(0,1fr);paddi
 #main:focus,#main:focus-visible{outline:none}
 @media(min-width:861px){.bh{padding-top:22px}.ttl2{padding-block:10px 11px}}
 .brand .mark{background:none;border-radius:0;width:46px;height:46px}.brand .mark svg{width:100%;height:100%;display:block;overflow:visible;transition:transform .2s;transform-origin:50% 14%}.brand:hover .mark svg{transform:rotate(9deg)}
+.cb{background:#fff;color:#222;font:600 16px/1 var(--font-display);padding:14px 18px;min-height:50px;border-radius:2px;box-shadow:3px 6px 9px #0005;white-space:nowrap;transition:transform .15s}.cb:hover{transform:rotate(-1deg) translateY(-3px)}.cb.co{background:#c4f59a}.cb.er{background:#ffd08a}.rail .cb{box-shadow:1px 3px 5px #0003;min-height:44px;padding:11px 14px;text-align:left;border:1.5px solid #222}
+#dlg p+p{margin-top:9px}#dlg h3{font-size:20px;margin:16px 0 8px}#dlg #cmsg{color:#8d1420;font-weight:600}#dlg .nb button:disabled{opacity:.62;cursor:default;transform:none}#dlg .ale{background:#fff;padding:10px 14px;border-left:5px solid #b3202a}#dlg .cml{overflow-wrap:anywhere}#dlg .priv{margin:14px 0 6px;font-size:15.5px}#dlg .priv summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}#dlg .priv summary::before{content:"+";margin-right:9px;font-size:20px}#dlg .priv[open] summary::before{content:"−"}#dlg .linkbtn{color:#222;min-height:44px;font-size:15px}#dlg .cpl{list-style:none;margin-bottom:12px}#dlg .cpl li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 54px;gap:12px;align-items:center;min-height:30px;font-size:16px}#dlg .cpl .pg2{margin:0;display:block}#dlg .cpl b{text-align:right}
+@media(max-width:860px){.bs .cb{font-size:16px;min-height:46px;padding:12px 18px}.bs .two2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}}@media(min-width:861px){.bs .two2{display:contents}}
+@media(max-width:1180px) and (min-width:861px){.bs{gap:10px}.cta1{font-size:17px;padding:14px 16px}}
+@media(max-width:1180px) and (min-width:861px){.bs{flex-wrap:wrap}#hs{flex:1 1 100%;max-width:none}}
 </style>
 </head>
 <body>
@@ -1749,7 +1754,9 @@ const KEY = "devoir-info-4sc-v1";
 let S = {quiz:{}, ex:{}, dv:[], exo:{}, ans:{}};
 try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch(e) {}
 S.exo = S.exo || {}; S.ans = S.ans || {};
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+function save(){ save.local(); save.later(); }
+save.local = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+save.later = () => {};
 
 /* ---------------- theme */
 let THEME = "light";
@@ -1821,6 +1828,7 @@ function rail(active){
   const link = l => `<a href="#${l.id}" class="${active===l.id?"on":""}" ${active===l.id?'aria-current="page"':""} style="--c:${COLORS[l.n-1]};--n:${TONE[l.n-1][0]}"><span class="hx">${l.n}</span><span class="t">${l.short}</span><span class="bar"><i style="width:${l.p}%"></i></span></a>`;
   $("#rail").innerHTML = `
   <a class="brand" href="#accueil"><span class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="rotate(-4 32 34)"><path d="M3 7H61V48L48 61H3z" fill="#ffdf3d"/><path d="M61 48H48V61z" fill="#c99b00"/><path d="M22 53L36 21 50 53" fill="none" stroke="#1d1a16" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 42H17" stroke="#d01f2f" stroke-width="6.500"/><path d="M20 32.500L7 42 20 51.500z" fill="#d01f2f"/></g><circle cx="31" cy="8.500" r="8" fill="#d01f2f"/><circle cx="28.500" cy="6" r="2.600" fill="#ff9d9d"/></svg></span><span><b>Algo ⟷ Python</b><span>Informatique · 4<sup>e</sup> Sc. exp.</span></span></a>
+  <button class="cb" data-cpt></button>
   <div id="rsb"></div>
   <nav class="nav" aria-label="Parties du site"><span class="lab">Le cours · 7 chapitres</span>${L.slice(0,NC).map(link).join("")}
     <span class="lab">Séries et sujets du prof</span>${L.slice(NC).map(link).join("")}
@@ -1828,9 +1836,9 @@ function rail(active){
     <a href="#flashcards" class="${active==="flashcards"?"on":""}" style="--c:var(--c1)"><span class="hx">⇄</span><span class="t">Flashcards</span></a>
     <a href="#devoir" class="${active==="devoir"?"on":""}" style="--c:var(--cx)"><span class="hx">20</span><span class="t">Devoir blanc · sujets du bac</span></a>
   </nav>
-  <div class="foot"><span class="me">Créé par <b>Abdelwadoud Ben Kridis</b></span><div class="seg theme" role="group" aria-label="Thème"><button data-th="light">Clair</button><button data-th="auto">Auto</button><button data-th="dark">Sombre</button></div><button class="linkbtn" data-big></button><button class="linkbtn" data-move></button><span>Ta progression et tes réponses restent dans ce navigateur.</span><button class="linkbtn" id="reset">Effacer ma progression</button></div>`;
+  <div class="foot"><span class="me">Créé par <b>Abdelwadoud Ben Kridis</b></span><div class="seg theme" role="group" aria-label="Thème"><button data-th="light">Clair</button><button data-th="auto">Auto</button><button data-th="dark">Sombre</button></div><button class="linkbtn" data-big></button><button class="linkbtn" data-move></button><span>Sans compte, ta progression reste dans ce navigateur.</span><button class="linkbtn" id="reset">Effacer ma progression</button></div>`;
   document.querySelectorAll("[data-th]").forEach(x=>{ x.classList.toggle("on", x.dataset.th===THEME); x.onclick=()=>{ setTheme(x.dataset.th); const y=window.scrollY; route(); window.scrollTo(0,y); }; });
-  searchBox($("#rsb"),"rs"); $$("#rail [data-move]").forEach(moveLabel); $$("#rail [data-big]").forEach(bigLabel);
+  compteUI(); searchBox($("#rsb"),"rs"); $$("#rail [data-move]").forEach(moveLabel); $$("#rail [data-big]").forEach(bigLabel);
   $("#reset").onclick = () => { const b=$("#reset"); if (b.dataset.sure){ S={quiz:{},ex:{},dv:[],exo:{},ans:{}}; save(); route(); } else { b.dataset.sure=1; b.textContent="Clique encore pour confirmer"; } };
 }
 
@@ -2497,12 +2505,13 @@ function home(){
   X.push({id:"devoir",t:"Sujets du bac",d:last?`Dernière note : ${fr(last.n)}/20`:"2026, 2025, 2024, 2023",c:TBAC[0],f:bacNote});
   L.slice(NC).forEach(l=>X.push({id:l.id,t:l.short,d:l.ref.items.length+" exercices du prof",p:l.p,fic:1,f:()=>go(l.id)}));
   X.push({id:"flashcards",t:"Flashcards",d:"Algo ⟷ Python, à retourner",fic:1,f:()=>go("flashcards")});
-  $("#main").innerHTML = `<div class="board" id="board"><header class="bh"><div class="ttl2"><h1>Algo Python</h1><p>par Abdelwadoud Ben Kridis</p></div><div class="bs"><div id="hs"></div><a class="cta1" href="#${nx?nx.id:"devoir"}">${overall()>0?"Continuer":"Commencer"} : ${nx?nx.short:"sujets du bac"}</a></div></header>
+  $("#main").innerHTML = `<div class="board" id="board"><header class="bh"><div class="ttl2"><h1>Algo Python</h1><p>par Abdelwadoud Ben Kridis</p></div><div class="bs"><div id="hs"></div><div class="two2"><a class="cta1" href="#${nx?nx.id:"devoir"}">${overall()>0?"Continuer":"Commencer"} : ${nx?nx.short:"sujets du bac"}</a><button class="cb" data-cpt></button></div></div></header>
    <svg id="str" aria-hidden="true"><path fill="none" stroke="#0004" stroke-width="3" transform="translate(3 7)"/><path fill="none" stroke="#c4122b" stroke-width="3"/></svg>
    <h2 class="vh">Les chapitres et les exercices</h2><div id="nts">${X.map((x,i)=>`<button class="nt ${x.fic?"fic":""} ${x.p===100?"done":""}" data-n="${x.id}" ${x.fic?"":`style="--c:${x.c}"`}><span class="pp"><b>${x.t}</b><span class="ds">${x.d}</span>${x.p?`<span class="pc">${x.p} % fait</span>`:""}<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M5 24l16 15L55 5" fill="none" stroke="#c4122b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pin"></span></button>`).join("")}</div>
    <div class="bt2"><button id="qe">Question éclair</button><button id="blow">Souffler</button><button id="tidy">Ranger</button><button id="lum"></button><button data-big></button><button data-move></button><p id="tip"></p></div></div>`;
   searchBox($("#hs"),"hq"); $$("#board [data-move]").forEach(moveLabel); $$("#board [data-big]").forEach(bigLabel);
   const lum=()=>{ const d=document.documentElement.getAttribute("data-mode")==="dark"; $("#lum").textContent=d?"Allumer la lumière":"Éteindre la lumière"; $("#lum").onclick=()=>{ setTheme(d?"light":"dark"); rail("accueil"); lum(); }; }; lum();
+  compteUI();
   $("#qe").onclick=flashNote;
   $("#tip").textContent = matchMedia("(pointer:coarse)").matches ? "Garde le doigt appuyé sur une note pour la déplacer." : "Tu peux déplacer les notes.";
   board(X);
@@ -2575,6 +2584,126 @@ function landPage(){
   if(h&&h.classList.contains("fhead")) fin(h,[{transform:"translateY(-60px) rotate(7deg)"},{transform:"rotate(-3deg)",offset:.35},{transform:"rotate(2deg)",offset:.6},{transform:"rotate(-1.6deg)",offset:.8},{transform:"rotate(-.5deg)"}],{duration:1100,easing:"ease-in-out"});
 }
 
+/* ---------------- comptes : connexion Google et progression en ligne (facultatif) */
+const FB = { v:"13.5.1", cfg:{ apiKey:"AIzaSyDTBHoytJGE9nXb5Mqqvx1xI0FnzQ3sP6I", authDomain:"algo-python-97d2b.firebaseapp.com", projectId:"algo-python-97d2b", appId:"1:907841712106:web:33bc58eba2efe48c390c93" } };
+const CPT = { user:null, st:"", at:0, t:0, run:null, ready:null, fb:null, err:"" };
+const lsGet = k => { try { return localStorage.getItem(KEY+k); } catch(e) { return null; } };
+const lsSet = (k,v) => { try { v===null ? localStorage.removeItem(KEY+k) : localStorage.setItem(KEY+k,v); } catch(e) {} };
+const same = (a,b) => canon(a)===canon(b);
+/* texte identique quel que soit l'ordre des clés */
+function canon(x){ return x===undefined ? "" : JSON.stringify(x,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,n)=>(o[n]=v[n],o),{}):v); }
+const vide = s => !s || !Object.keys(s).some(k=>s[k] && (typeof s[k]!=="object" || Object.keys(s[k]).length));
+/* fusion à trois : base = dernière version commune, L = cet appareil, R = le compte */
+function fusion(base, L, R){
+  base=base||{}; L=L||{}; R=R||{}; const out={};
+  const pick=(b,l,r,both)=>same(l,b)?r:same(r,b)?l:same(l,r)?l:both(l,r);
+  for (const k of new Set([...Object.keys(L),...Object.keys(R)])){
+    const b=base[k], l=L[k], r=R[k]; let v;
+    if (k==="dv"){ const B=b||[]; v=pick(B,l||[],r||[],(x,y)=>{ const o=x.map(d=>({...d})); y.filter(d=>!B.some(z=>same(z,d))).forEach(d=>{ const t=o.find(z=>z.y===d.y&&z.d===d.d); if(!t) o.push(d); else if((d.n||0)>(t.n||0)) t.n=d.n; }); return o; }); }
+    else if (["quiz","ex","exo","ans","rev","des"].includes(k)){ v={}; const B=b||{}, X=l||{}, Y=r||{};
+      for (const i of new Set([...Object.keys(X),...Object.keys(Y)])){ const z=pick(B[i],X[i],Y[i],(p,q)=>p===undefined?q:q===undefined?p:k==="quiz"?Math.max(p,q):k==="exo"?(p==="ok"||q==="ok"?"ok":p):k==="ans"&&B[i]===undefined?(q.length>p.length?q:p):p); if(z!==undefined) v[i]=z; } }
+    else v=pick(b,l,r,(x,y)=>x===undefined?y:x);
+    if (v!==undefined) out[k]=v;
+  }
+  return out;
+}
+function fbLoad(){
+  if (CPT.ready) return CPT.ready;
+  const u="https://www.gstatic.com/firebasejs/"+FB.v+"/firebase-";
+  CPT.ready = Promise.all([import(u+"app.js"),import(u+"auth.js"),import(u+"firestore-lite.js")]).then(([a,au,fs])=>{
+    const app=a.initializeApp(FB.cfg), auth=au.getAuth(app), db=fs.getFirestore(app); auth.languageCode="fr"; /*EMU*/
+    CPT.fb={au,fs,auth,db};
+    return new Promise(ok=>{ let first=true; au.onAuthStateChanged(auth, async u=>{ try { await onUser(u); } finally { if(first){ first=false; ok(CPT.fb); } } }); });
+  });
+  CPT.ready.catch(()=>{ CPT.ready=null; });
+  return CPT.ready;
+}
+async function onUser(u){
+  const own=lsGet("-uid");
+  CPT.user=u;
+  if (!u){ if (own){ quitte(); } CPT.st=""; compteUI(); return; }
+  if (own!==u.uid){
+    if (own) quitte();
+    CPT.pend = !vide(S);
+    if (CPT.pend){ CPT.st="choix"; compteUI(); compteNote(); return; }
+    lsSet("-uid",u.uid); lsSet("-base",null);
+  }
+  compteUI(); await sync(true);
+}
+/* la progression d'un élève ne reste pas sur un ordinateur partagé */
+function quitte(){ clearTimeout(CPT.t); S={quiz:{},ex:{},dv:[],exo:{},ans:{}}; lsSet("-uid",null); lsSet("-base",null); save.local(); route(); }
+function choix(add){ CPT.pend=false; if(!add){ S={quiz:{},ex:{},dv:[],exo:{},ans:{}}; save.local(); } lsSet("-uid",CPT.user.uid); lsSet("-base",null); CPT.st="sync"; compteNote(); return sync(true); }
+function sync(force){
+  clearTimeout(CPT.t); CPT.t=0;
+  if (!CPT.user || CPT.pend || !CPT.fb) return Promise.resolve(false);
+  if (CPT.run) return CPT.run.then(()=>sync(force));
+  const uid=CPT.user.uid, {fs,db}=CPT.fb;
+  const J=k=>{ try { return JSON.parse(lsGet(k)||"null"); } catch(e) { return null; } };
+  const base=J("-base"), sent=JSON.parse(JSON.stringify(S));
+  if (!force && base && same(sent,base)) { CPT.st="ok"; compteUI(); return Promise.resolve(true); }
+  CPT.st="sync"; compteUI();
+  CPT.run=(async()=>{
+    try {
+      const ref=fs.doc(db,"eleves",uid);
+      const done=await fs.runTransaction(db, async tx=>{ const d=await tx.get(ref); let R=null; if(d.exists()){ try { R=JSON.parse(d.data().data); } catch(e) {} }
+        if(!R&&base) throw {code:"efface"}; /* compte supprimé sur un autre appareil */
+        const M=R?fusion(base,sent,R):sent; if(!R || !same(M,R)){ const data=JSON.stringify(M); if(data.length>600000) throw {code:"trop-gros"}; tx.set(ref,{v:1,data,maj:fs.serverTimestamp()}); } return M; });
+      if (!CPT.user || CPT.user.uid!==uid) return false;
+      const now=fusion(sent,S,done), moved=!same(now,S);
+      if (moved){ for (const k of new Set([...Object.keys(S),...Object.keys(now)])) if(!same(S[k],now[k])){ if(now[k]===undefined) delete S[k]; else S[k]=now[k]; } ["quiz","ex","exo","ans"].forEach(k=>S[k]=S[k]||{}); S.dv=S.dv||[]; }
+      save.local(); lsSet("-base",JSON.stringify(done)); CPT.st="ok"; CPT.at=Date.now(); CPT.err="";
+      if (moved){ const a=document.activeElement, tape=a&&/^(INPUT|TEXTAREA)$/.test(a.tagName); if(!tape&&!document.querySelector("#dlg[open]")){ const y=scrollY; route(); scrollTo(0,y); } else CPT.redraw=true; }
+      if (!same(S,done)) save.later();
+      return true;
+    } catch(e) { if(e&&e.code==="efface"){ await CPT.fb.au.signOut(CPT.fb.auth); return false; } CPT.st="err"; CPT.err=e&&e.code==="trop-gros"?"Tes réponses prennent trop de place pour être enregistrées en ligne.":navigator.onLine===false?"Pas de connexion internet. Ta progression reste sur cet appareil.":"L'enregistrement en ligne n'a pas marché. Ta progression reste sur cet appareil."; if(!(e&&e.code==="trop-gros")) CPT.t=setTimeout(()=>sync(),60000); return false; }
+    finally { CPT.run=null; compteUI(); }
+  })();
+  return CPT.run;
+}
+save.later=()=>{ if(CPT.user&&!CPT.pend){ if(CPT.st==="ok") { CPT.st="wait"; compteUI(); } if(!CPT.t) CPT.t=setTimeout(()=>sync(),8000); } };
+addEventListener("online",()=>CPT.user&&sync());
+document.addEventListener("visibilitychange",()=>{ if(!CPT.user) return; if(document.hidden){ if(CPT.t) sync(); } else if(Date.now()-CPT.at>60000) sync(true); });
+/* un autre onglet du même navigateur a enregistré */
+addEventListener("storage",e=>{ if(e.key===KEY&&e.newValue&&document.hidden){ try { S=Object.assign({quiz:{},ex:{},dv:[],exo:{},ans:{}},JSON.parse(e.newValue)); route(); } catch(x) {} } });
+
+const ERR={"auth/popup-blocked":"Ton navigateur a bloqué la fenêtre de Google. Autorise les fenêtres pour ce site, puis réessaie.","auth/network-request-failed":"Pas de connexion internet. Réessaie plus tard.","auth/operation-not-supported-in-this-environment":"La connexion ne marche pas dans ce navigateur. Ouvre le site dans Chrome ou Safari."};
+const inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|WhatsApp|; wv\)/i.test(navigator.userAgent);
+async function login(b){
+  const f=CPT.fb; if(!f) return; b.disabled=true; msgC("");
+  try { const p=new f.au.GoogleAuthProvider(); p.setCustomParameters({prompt:"select_account"}); await f.au.signInWithPopup(f.auth,p); }
+  catch(e){ if(!/popup-closed|cancelled-popup/.test(e.code||"")) msgC(ERR[e.code]||"La connexion n'a pas marché. Réessaie."); }
+  b.disabled=false;
+}
+const msgC=t=>{ const m=$("#cmsg"); if(m) m.textContent=t; };
+const nomC=()=>{ const u=CPT.user; return ((u&&(u.displayName||"").trim().split(/\s+/)[0])||"Mon compte").slice(0,18); };
+const etatC=()=>({sync:"Enregistrement en cours…",wait:"Enregistrement en ligne dans un instant…",ok:"Tout est enregistré en ligne.",err:CPT.err}[CPT.st]||"");
+function compteUI(){ $$("[data-cpt]").forEach(b=>{ b.textContent=CPT.user?nomC():"Se connecter"; b.classList.toggle("co",!!CPT.user); b.classList.toggle("er",CPT.st==="err"); b.setAttribute("aria-label",CPT.user?"Mon compte, "+nomC():"Se connecter"); b.onclick=()=>{ closeMenu(); compteNote(b); }; });
+  const e=$("#cst"); if(e) e.textContent=etatC(); }
+const PRIV=`<details class="priv"><summary>Ce qui est enregistré</summary><p>Ta progression : quiz, exercices, réponses écrites et notes de bac. Google transmet aussi ton nom, ton adresse e-mail et ta photo de profil pour créer le compte. Le site n'affiche ton nom et ton e-mail qu'à toi.</p><p>Aucun autre élève ne peut voir ta fiche. Le créateur du site, Abdelwadoud Ben Kridis, gère la base de données et pourrait techniquement y accéder. Rien n'est vendu ni utilisé pour de la publicité.</p><p>Le service utilisé est Firebase, de Google. Tu peux supprimer ton compte et tes données ici, à tout moment. Si tu as moins de 18 ans, parles-en d'abord à tes parents.</p></details>`;
+function compteNote(from){
+  const back=()=>{ if(CPT.redraw){ CPT.redraw=false; route(); } const b=[...document.querySelectorAll("[data-cpt]")].find(x=>x.offsetParent); b&&b.focus({preventScroll:true}); };
+  const u=CPT.user; let d;
+  if (!u){
+    d=sheet("#cfe0ff",`<h2>Ton compte</h2><p>Connecte-toi pour retrouver ta progression sur ton téléphone et ton ordinateur.</p><p>C'est facultatif : tout le site marche aussi sans compte.</p>${inApp?`<p class="ale">Tu es dans le navigateur d'une appli. Google y bloque souvent la connexion : ouvre le site dans Chrome ou Safari.</p>`:""}<div class="nb"><button id="clog" disabled><b>Continuer avec Google</b><span>Chargement…</span></button></div><p id="cmsg" role="alert"></p>${PRIV}`,()=>{ back(); return null; });
+    const b=$("#clog",d); b.onclick=()=>login(b);
+    fbLoad().then(()=>{ if(b.isConnected&&!CPT.user){ b.disabled=false; $("span",b).textContent="sans mot de passe à créer"; } }).catch(()=>{ if(b.isConnected){ $("span",b).textContent="indisponible"; msgC("Le service de connexion ne répond pas. Vérifie ta connexion internet, puis rouvre cette fenêtre."); } });
+    return;
+  }
+  if (CPT.pend){
+    d=sheet("#fff27a",`<h2>Garder cette progression ?</h2><p>Bonjour ${esc(nomC())}. Il y a déjà une progression sur cet appareil, faite sans compte.</p><p>Si c'est la tienne, ajoute-la. Si l'appareil est partagé et que ce n'est pas toi, ne l'ajoute pas : elle sera effacée d'ici.</p><div class="nb"><button id="cy"><b>C'est la mienne</b><span>l'ajouter à mon compte</span></button><button id="cn"><b>Ce n'est pas moi</b><span>l'effacer de cet appareil</span></button></div>`,()=>{ back(); return null; });
+    $("#cy",d).onclick=()=>choix(true); $("#cn",d).onclick=()=>choix(false); $("[data-x]",d).textContent="Décider plus tard"; return;
+  }
+  const L=levels(), H=bacNotes();
+  d=sheet("#c4f59a",`<h2>Bonjour ${esc(nomC())}</h2><p class="cml">${esc(u.email||"")}</p><p id="cst" role="status">${esc(etatC())}</p><h3>Ta progression : ${overall()} %</h3><ul class="cpl">${L.map(l=>`<li><span>${l.short}</span><span class="pg2"><span style="width:${l.p}%"></span></span><b>${l.p} %</b></li>`).join("")}</ul><p>${H.length?`Meilleure note au bac blanc : <b>${fr(Math.max(...H.map(x=>x.n)))}/20</b>`:"Pas encore de sujet du bac terminé."}</p><div class="nb"><button id="cs"><b>Enregistrer maintenant</b></button><button id="co"><b>Se déconnecter</b></button></div><p id="cmsg" role="alert"></p>${PRIV}<button class="linkbtn" id="cd">Supprimer mon compte et mes données</button><br>`,()=>{ back(); return null; });
+  $("#cs",d).onclick=()=>sync(true);
+  $("#co",d).onclick=async e=>{ const b=e.currentTarget; if(b.dataset.force!=="1"){ b.disabled=true; let ok=await sync(true); if(ok&&!same(S,JSON.parse(lsGet("-base")||"null"))) ok=await sync(true); b.disabled=false; if(!ok){ b.dataset.force="1"; $("b",b).textContent="Se déconnecter quand même"; msgC("Les derniers changements ne sont pas enregistrés en ligne. Si tu continues, ils seront perdus."); return; } } await CPT.fb.au.signOut(CPT.fb.auth); $("#dlg").close(); };
+  $("#cd",d).onclick=async e=>{ const b=e.currentTarget, f=CPT.fb; if(!b.dataset.sure){ b.dataset.sure=1; b.textContent="Clique encore pour tout supprimer définitivement"; return; }
+    b.disabled=true; msgC("Suppression…");
+    try { const me=f.auth.currentUser; if(Date.now()-new Date(me.metadata.lastSignInTime)>240000) await f.au.reauthenticateWithPopup(me,new f.au.GoogleAuthProvider());
+      clearTimeout(CPT.t); if(CPT.run) await CPT.run; clearTimeout(CPT.t); CPT.pend=true; await f.fs.deleteDoc(f.fs.doc(f.db,"eleves",me.uid)); await f.au.deleteUser(me); CPT.pend=false; $("#dlg").close(); }
+    catch(x){ CPT.pend=false; b.disabled=false; msgC("La suppression n'est pas terminée. Vérifie ta connexion et réessaie."); } };
+}
+
 /* ---------------- router */
 function route(){
   let h = location.hash.slice(1) || "accueil";
@@ -2595,6 +2724,8 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 route();
+/* déjà connecté sur cet appareil : on reprend la session */
+if (lsGet("-uid")) fbLoad().catch(()=>{ CPT.st="err"; });
 </script>
 </body>
 </html>
