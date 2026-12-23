@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Abdelwadoud Ben Kridis">
+<meta name="description" content="Révision d'informatique pour le bac, 4e Sciences expérimentales : cours, quiz, exercices et vrais sujets corrigés. Par Abdelwadoud Ben Kridis.">
+<meta property="og:title" content="Algo Python, par Abdelwadoud Ben Kridis">
+<meta property="og:description" content="Cours, quiz, exercices et vrais sujets du bac d'informatique, 4e Sciences expérimentales.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#7a4a26">
 <title>Algo ⟷ Python · Info 4e Sc</title>
 <script>try{var th=localStorage.getItem("devoir-info-4sc-v1-theme2")||"light";if(th!=="auto")document.documentElement.setAttribute("data-theme",th);document.documentElement.setAttribute("data-mode",th==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):th);}catch(e){document.documentElement.setAttribute("data-theme","dark");document.documentElement.setAttribute("data-mode","dark");}</script>
@@ -518,6 +523,11 @@ body.home main{padding-bottom:58px}.bh{grid-template-columns:minmax(0,1fr);paddi
 .fc .back .lab,.fc .front .lab{color:#222!important}
 @media(min-width:861px){.board{font-size:17.5px}.nt b{font-size:clamp(20px,2vw,29px)}.nt.fic b{font-size:clamp(18px,1.75vw,24px)}.bt2 button{font-size:16px}html.big .board{font-size:20px}html.big .nt b{font-size:clamp(22px,2.3vw,32px)}}
 #dlg .face .lab{color:#222!important}#dlg .face pre{color:#222}
+.ttl2{white-space:normal}.ttl2 h1{font-size:inherit;line-height:1;white-space:nowrap}.ttl2 p{font:600 16.5px/1.2 var(--font-display);margin-top:9px;white-space:nowrap}
+.by{grid-column:2;justify-self:center;margin:-34px 0 34px;background:#fff;color:#222;padding:11px 20px;box-shadow:3px 5px 9px #0004;font-size:16px;text-align:center}.by b{font-weight:700}body.home .by{display:none}.rail .foot .me{color:var(--ink);font-size:15px}
+@media(max-width:860px){.ttl2 p{font-size:15px;margin-top:7px;text-align:center}.by{grid-column:1;margin:-62px 14px 84px;font-size:15px}body.menu .rail .foot .me{display:block}}
+#main:focus,#main:focus-visible{outline:none}
+@media(min-width:861px){.bh{padding-top:22px}.ttl2{padding-block:10px 11px}}
 </style>
 </head>
 <body>
@@ -525,6 +535,7 @@ body.home main{padding-bottom:58px}.bh{grid-template-columns:minmax(0,1fr);paddi
 <div class="app">
   <aside class="rail" id="rail" aria-label="Menu"></aside>
   <main id="main" tabindex="-1"></main>
+  <footer class="by">Site créé par <b>Abdelwadoud Ben Kridis</b></footer>
 </div>
 <nav class="mbar" aria-label="Raccourcis"><a href="#accueil" id="mb-home">Accueil</a><button id="mb-menu" aria-expanded="false" aria-controls="rail">Menu</button><button id="mb-find">Chercher</button><a href="#devoir" id="mb-bac">Bac</a></nav>
 <script>
@@ -1806,7 +1817,7 @@ function rail(active){
     <a href="#flashcards" class="${active==="flashcards"?"on":""}" style="--c:var(--c1)"><span class="hx">⇄</span><span class="t">Flashcards</span></a>
     <a href="#devoir" class="${active==="devoir"?"on":""}" style="--c:var(--cx)"><span class="hx">20</span><span class="t">Devoir blanc · sujets du bac</span></a>
   </nav>
-  <div class="foot"><div class="seg theme" role="group" aria-label="Thème"><button data-th="light">Clair</button><button data-th="auto">Auto</button><button data-th="dark">Sombre</button></div><button class="linkbtn" data-big></button><button class="linkbtn" data-move></button><span>Ta progression et tes réponses restent dans ce navigateur.</span><button class="linkbtn" id="reset">Effacer ma progression</button></div>`;
+  <div class="foot"><span class="me">Créé par <b>Abdelwadoud Ben Kridis</b></span><div class="seg theme" role="group" aria-label="Thème"><button data-th="light">Clair</button><button data-th="auto">Auto</button><button data-th="dark">Sombre</button></div><button class="linkbtn" data-big></button><button class="linkbtn" data-move></button><span>Ta progression et tes réponses restent dans ce navigateur.</span><button class="linkbtn" id="reset">Effacer ma progression</button></div>`;
   document.querySelectorAll("[data-th]").forEach(x=>{ x.classList.toggle("on", x.dataset.th===THEME); x.onclick=()=>{ setTheme(x.dataset.th); const y=window.scrollY; route(); window.scrollTo(0,y); }; });
   searchBox($("#rsb"),"rs"); $$("#rail [data-move]").forEach(moveLabel); $$("#rail [data-big]").forEach(bigLabel);
   $("#reset").onclick = () => { const b=$("#reset"); if (b.dataset.sure){ S={quiz:{},ex:{},dv:[],exo:{},ans:{}}; save(); route(); } else { b.dataset.sure=1; b.textContent="Clique encore pour confirmer"; } };
@@ -2475,7 +2486,7 @@ function home(){
   X.push({id:"devoir",t:"Sujets du bac",d:last?`Dernière note : ${fr(last.n)}/20`:"2026, 2025, 2024, 2023",c:TBAC[0],f:bacNote});
   L.slice(NC).forEach(l=>X.push({id:l.id,t:l.short,d:l.ref.items.length+" exercices du prof",p:l.p,fic:1,f:()=>go(l.id)}));
   X.push({id:"flashcards",t:"Flashcards",d:"Algo ⟷ Python, à retourner",fic:1,f:()=>go("flashcards")});
-  $("#main").innerHTML = `<div class="board" id="board"><header class="bh"><h1 class="ttl2">Algo Python</h1><div class="bs"><div id="hs"></div><a class="cta1" href="#${nx?nx.id:"devoir"}">${overall()>0?"Continuer":"Commencer"} : ${nx?nx.short:"sujets du bac"}</a></div></header>
+  $("#main").innerHTML = `<div class="board" id="board"><header class="bh"><div class="ttl2"><h1>Algo Python</h1><p>par Abdelwadoud Ben Kridis</p></div><div class="bs"><div id="hs"></div><a class="cta1" href="#${nx?nx.id:"devoir"}">${overall()>0?"Continuer":"Commencer"} : ${nx?nx.short:"sujets du bac"}</a></div></header>
    <svg id="str" aria-hidden="true"><path fill="none" stroke="#0004" stroke-width="3" transform="translate(3 7)"/><path fill="none" stroke="#c4122b" stroke-width="3"/></svg>
    <h2 class="vh">Les chapitres et les exercices</h2><div id="nts">${X.map((x,i)=>`<button class="nt ${x.fic?"fic":""} ${x.p===100?"done":""}" data-n="${x.id}" ${x.fic?"":`style="--c:${x.c}"`}><span class="pp"><b>${x.t}</b><span class="ds">${x.d}</span>${x.p?`<span class="pc">${x.p} % fait</span>`:""}<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M5 24l16 15L55 5" fill="none" stroke="#c4122b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pin"></span></button>`).join("")}</div>
    <div class="bt2"><button id="qe">Question éclair</button><button id="blow">Souffler</button><button id="tidy">Ranger</button><button id="lum"></button><button data-big></button><button data-move></button><p id="tip"></p></div></div>`;
@@ -2517,7 +2528,7 @@ function board(X){
   let P={}; try{ P=JSON.parse(localStorage.getItem(KEY+"-board"))||{}; }catch(e){}
   const keep=()=>{ P[cols]={}; N.forEach(n=>{ if(n.mv) P[cols][n.i]=[+(n.tx/W).toFixed(4),Math.round(n.ty)]; }); try{ localStorage.setItem(KEY+"-board",JSON.stringify(P)); }catch(e){} };
   const box=(x,y)=>[Math.min(W-nw/2-6,Math.max(nw/2+6,x)),Math.min(H-nh-14,Math.max(8,y))];
-  const lay=()=>{ W=bd.clientWidth; const m=W<=860; cols=W<=600?2:W<=860?3:4; const rows=Math.ceil(N.length/cols), T0=$(".bh").offsetHeight+(m?16:18), bot=$(".bt2").offsetHeight+26, rh=m?(BIG?178:152):Math.min(250,Math.max(BIG?232:198,(innerHeight-T0-bot)/rows)), pad=m?10:34, cw=(W-2*pad)/cols;
+  const lay=()=>{ W=bd.clientWidth; const m=W<=860; cols=W<=600?2:W<=860?3:4; const rows=Math.ceil(N.length/cols), T0=$(".bh").offsetHeight+(m?16:18), bot=$(".bt2").offsetHeight+26, rh=m?(BIG?178:152):Math.min(250,Math.max(BIG?228:188,(innerHeight-T0-bot)/rows)), pad=m?10:34, cw=(W-2*pad)/cols;
     H=T0+rows*rh+bot; bd.style.height=H+"px"; nw=Math.min(cw-(m?12:36),290); nh=rh-(m?12:20); bd.style.setProperty("--nw",nw+"px"); bd.style.setProperty("--nh",nh+"px");
     N.forEach((n,i)=>{ const s=(P[cols]||{})[i]; n.mv=s?1:0; [n.tx,n.ty]=s?box(s[0]*W,s[1]):[pad+cw*(i%cols+.5)+(m?0:[6,-8,10,-4,-10,8,-6,10,4,-8,8,-4][i]),T0+rh*Math.floor(i/cols)+(m?2:[0,12,4,10,8,0,12,2,6,0,10,4][i])]; if(fresh||!MOVE){ n.x=n.tx; n.y=n.ty; } }); fresh=false; if(!MOVE) settle(); };
   const draw=t=>{ for(const n of N) n.el.style.transform=`translate(${(n.x-nw/2).toFixed(1)}px,${n.y.toFixed(1)}px) perspective(700px) rotate(${n.a.toFixed(4)}rad) rotateX(${Math.min(28,Math.abs(n.v)*7+Math.max(0,gust)*7).toFixed(1)}deg)`;
